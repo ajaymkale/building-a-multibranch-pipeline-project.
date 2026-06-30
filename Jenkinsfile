@@ -1,25 +1,17 @@
 pipeline {
     agent any
-
+    environment {
+        CI = 'true'
+    }
     stages {
         stage('Build') {
             steps {
-                echo "Building branch: ${env.BRANCH_NAME}"
+                sh 'npm install'
             }
         }
-
         stage('Test') {
             steps {
-                echo "Running tests..."
-            }
-        }
-
-        stage('Deploy') {
-            when {
-                branch 'main'
-            }
-            steps {
-                echo "Deploying production..."
+                sh './jenkins/scripts/test.sh'
             }
         }
     }
